@@ -57,7 +57,7 @@ DecisionMakerInfrastructure::needs_replan( const std::optional<map::Route>& rout
 {
   if( !route )
     return true;
-  const double s = route->get_s( start_state );
+  const double s = route->get_s( start_state ).value();
   return route->reference_line.empty() || ( route->get_length() > 0.0 && s >= route->get_length() - route_replan_dist );
 }
 
